@@ -1,11 +1,8 @@
-let humanScore = 0;
-let computerScore = 0;
-
 function getComputerChoice() {
     let choice = Math.random()
     if (choice < 0.33)  {
         return "rock";
-    } else if (choice >= 0.33 && choice <= 0.66) {
+    } else if (choice < 0.66) {
         return "paper";
     } else {
         return "scissors";
@@ -16,7 +13,13 @@ function getHumanChoice() {
     return prompt("Please chose rock, paper, or scissors");
 }
 
-function playRound(humanChoice, computerChoice) {
+
+
+function playGame() {
+    let humanScore = 0;
+    let computerScore = 0;
+
+    function playRound(humanChoice, computerChoice) {
     humanChoice = humanChoice.toLowerCase()
     if (humanChoice === "rock" && computerChoice === "paper") {
         console.log("You lose! Paper beats Rock.");
@@ -41,8 +44,19 @@ function playRound(humanChoice, computerChoice) {
         humanScore++;
         computerScore++;
     }
+    }
+
+    for (let i = 0; i < 5; i++) {
+        playRound(getHumanChoice(), getComputerChoice());
+    }
+
+    if (humanScore > computerScore) {
+        console.log("You won!");
+    } else if (computerScore > humanScore) {
+        console.log("You lost!");
+    } else {
+        console.log("You tied!");
+    }
 }
 
-const humanChoice = getHumanChoice()
-const computerChoice = getComputerChoice()
-
+playGame();
